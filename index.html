@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#10b981">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="一键到开关 - 点一下开启显示'到了', 再点关闭什么都没有">
+  <title>一键到开关</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+  <style>
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.6} }
+    .animate-pulse-slow{animation:pulse 1.5s ease-in-out infinite}
+    @media (prefers-color-scheme:dark){:root{color-scheme:dark}}
+    *{touch-action:manipulation}
+    button:focus-visible{outline:none}
+  </style>
+</head>
+<body class="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center p-4">
+  <div class="w-full max-w-sm">
+    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-8 text-center">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-6">一键到开关</h2>
+      
+      <button id="btn" class="relative w-28 h-16 mx-auto rounded-full border-2 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 bg-gray-200 border-gray-300 focus:ring-gray-400 dark:bg-gray-700 dark:border-gray-600" aria-pressed="false" aria-label="开启" role="switch">
+        <div id="slider" class="absolute top-[2px] left-[2px] w-12 h-12 rounded-full bg-white shadow-lg transition-transform duration-300 ease-out transform">
+          <div class="flex items-center justify-center w-full h-full">
+            <i id="icon" class="ri-power-line text-3xl text-gray-400"></i>
+          </div>
+        </div>
+      </button>
+
+      <div id="msg" class="mt-6 hidden px-5 py-2.5 bg-green-100 text-green-800 rounded-full text-lg font-medium shadow-sm animate-pulse-slow mx-auto">到了</div>
+      <p id="txt" class="mt-4 text-sm text-gray-500 dark:text-gray-400">当前状态：已关闭</p>
+    </div>
+  </div>
+
+  <script>
+    const btn=document.getElementById('btn'),sl=document.getElementById('slider'),ic=document.getElementById('icon'),ms=document.getElementById('msg'),tx=document.getElementById('txt');
+    let on=false;
+    function toggle(){on=!on;
+      if(on){
+        btn.className='relative w-28 h-16 mx-auto rounded-full border-2 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 bg-green-500 border-green-500 focus:ring-green-500';
+        sl.className='absolute top-[2px] left-[2px] w-12 h-12 rounded-full bg-white shadow-lg transition-transform duration-300 ease-out transform translate-x-12';
+        ic.className='ri-check-circle-line text-3xl text-green-500';
+        ms.classList.remove('hidden');
+        tx.textContent='当前状态：已开启';
+        btn.setAttribute('aria-pressed','true');btn.setAttribute('aria-label','关闭');
+      }else{
+        btn.className='relative w-28 h-16 mx-auto rounded-full border-2 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 bg-gray-200 border-gray-300 focus:ring-gray-400 dark:bg-gray-700 dark:border-gray-600';
+        sl.className='absolute top-[2px] left-[2px] w-12 h-12 rounded-full bg-white shadow-lg transition-transform duration-300 ease-out transform translate-x-0';
+        ic.className='ri-power-line text-3xl text-gray-400';
+        ms.classList.add('hidden');
+        tx.textContent='当前状态：已关闭';
+        btn.setAttribute('aria-pressed','false');btn.setAttribute('aria-label','开启');
+      }
+    }
+    btn.onclick=toggle;
+    btn.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}};
+  </script>
+</body>
+</html>

@@ -1,5 +1,9 @@
 # 一键到开关 - 微信可用 H5 部署包
 
+![single file](https://img.shields.io/badge/single%20file-3KB-6E56CF)
+![build](https://img.shields.io/badge/build-none-brightgreen)
+![license](https://img.shields.io/badge/license-MIT-green)
+
 ## 📦 文件夹结构
 ```
 toggle-button-app/
@@ -47,5 +51,5 @@ toggle-button-app/
 
 ---
 
-**文件夹已生成在桌面**：`C:\Users\chan\Desktop\toggle-button-app`  
-打开文件夹 → 拖拽到 netlify.app 或 vercel.com → 发链接给微信 → 完事。
+**一键部署**：把本仓库拖到 netlify.app 或 vercel.com → 发链接给微信 → 完事。
+（页面为单文件 `index.html`，无构建步骤，改动后直接重新部署即可。）

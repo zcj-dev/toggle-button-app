@@ -1,5 +1,6 @@
 # 一键到开关 - 微信可用 H5 部署包
 
+[![GitHub release](https://img.shields.io/github/v/release/zcj-dev/toggle-button-app)](https://github.com/zcj-dev/toggle-button-app/releases)
 [![CI](https://github.com/zcj-dev/toggle-button-app/actions/workflows/ci.yml/badge.svg)](https://github.com/zcj-dev/toggle-button-app/actions/workflows/ci.yml)
 [![Secret Scan](https://github.com/zcj-dev/toggle-button-app/actions/workflows/secret-scan.yml/badge.svg)](https://github.com/zcj-dev/toggle-button-app/actions/workflows/secret-scan.yml)
 ![single file](https://img.shields.io/badge/single%20file-3KB-6E56CF)

@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  html:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check index.html exists and is a complete HTML document
+        run: |
+          test -f index.html
+          grep -q "<!DOCTYPE html>" index.html
+          grep -q "</html>" index.html
+      - name: Check config files are valid JSON/TOML-ish
+        run: |
+          python -c "import json; json.load(open('vercel.json'))"
